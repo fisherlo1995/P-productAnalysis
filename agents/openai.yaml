@@ -1,0 +1,7 @@
+interface:
+  display_name: "T-001 產品分解"
+  short_description: "產品圖、鏈接與描述拆解：功能、差異化賣點（含大眾易明的白話賣點、不用專業術語）、六維賣點分析、三維抽取、強人設與自帶熱度匹配、可魔改植入產品的故事／道具／場景，輸出 Markdown 與離線 HTML 報告。"
+  default_prompt: "Use $P-productAnalysis to break down this product's images, links, and description into functions, differentiated selling points with plain-language selling points (no jargon), the six-dimension selling-point analysis, the use object, use scenario, use method, and audience for each selling point, and story-based scene substitution and prop substitution candidates drawn from popular stories. Every candidate must identify the strong persona, built-in heat source, remixable contrast points, and how the product can be absurdly/creatively embedded into the story, prop, or scene. Save productDecomposition.md and render productReport.html under <productSlug>/T-001/ in the workspace root."
+
+policy:
+  allow_implicit_invocation: true
