@@ -1,7 +1,7 @@
 ---
 name: P-productAnalysis
 version: 2.6.0
-description: 產品分解技能。接收產品圖、鏈接與產品描述，拆解產品基本檔案與功能，找出與同類產品差異化的賣點並做六維賣點分析（社交貨幣、場景掛勾、情緒調動、公共性、實用價值、故事代入）；已蒸餾产品卖点分析大师的四步法（特徵拆解→用戶價值→視覺場景映射→詳情頁文案），為每條賣點生成視覺場景與 Hook／Sub 文案；再為賣點抽出使用對象、使用場景、使用方式與使用人群，並以熱門故事做人設流量導向的場景代替與道具代替改編。V2.6 新增「產品功能因果鎖」：場景／道具代替不得改變產品核心功能與使用方式，充電器必須明確為可充電設備充電，不得把產品當石頭、盾牌或避火罩本體。每次調用在 Projects 根目錄建立該產品資料夾，並在其內建立 T-001 保存層輸出 Markdown 報告與離線 HTML 報告。
+description: 產品分解技能。接收產品圖、鏈接與產品描述，拆解產品基本檔案與功能，找出與同類產品差異化的賣點並做六維賣點分析（社交貨幣、場景掛勾、情緒調動、公共性、實用價值、故事代入）；已蒸餾产品卖点分析大师的四步法（特徵拆解→用戶價值→視覺場景映射→詳情頁文案），為每條賣點生成視覺場景與 Hook／Sub 文案；再為賣點抽出使用對象、使用場景、使用方式與使用人群，並以熱門故事做人設流量導向的場景代替與道具代替改編。V2.6 新增「產品功能因果鎖」：場景／道具代替不得改變產品核心功能與使用方式，充電器必須明確為可充電設備充電，不得把產品當石頭、盾牌或避火罩本體。每次調用在 Projects 根目錄建立該產品資料夾，並在其內建立 V-001 保存層輸出 Markdown 報告與離線 HTML 報告。
 allowed-tools:
   - Read
   - Write
@@ -18,7 +18,7 @@ triggers:
   - 場景代替
   - 道具代替
   - 故事改編
-  - T-001
+  - V-001
 metadata:
   license: MIT
   series: T-series
@@ -66,9 +66,9 @@ metadata:
 - `pending`：圖上沒有、資料沒提，需向品牌或用戶確認。
 - 來源類型：`image`（產品圖）、`link`（鏈接頁面）、`description`（用戶文字）、`inference`（推斷）。
 
-## T 系列 Projects 同步（每步開始 pull、完成 push）⛔ 不可跳
+## V 系列 Projects 同步（每步開始 pull、完成 push）⛔ 不可跳
 
-> 所有 T 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `t0-projectsSync/SKILL.md`／`scripts/t0-sync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
+> 所有 V 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `t0-projectsSync/SKILL.md`／`scripts/t0-sync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
 >
 > 1. **開始本步前必做（pull）**：先拉取 GitHub `fisherlo1995/projects` 最新版（同時檢查是否有另一台電腦／另一個 session 的新更新），回傳 `ok:true` 才開始；`updated:true` 表示已拉入新 commit；`ok:false`（衝突／未追蹤檔案衝突／認證）如實停低解決，不得覆蓋。
 >    ```bash
@@ -77,10 +77,10 @@ metadata:
 >    ```
 > 2. **本步完成後必做（sync）**：質量門 PASS、HTML 出齊之後，立即 commit＋push 本步目錄：
 >    ```bash
->    node t0-projectsSync/scripts/t0-sync.mjs sync --path "<productSlug>/T-001" --message "T-00x：<productSlug> 完成"
+>    node t0-projectsSync/scripts/t0-sync.mjs sync --path "<productSlug>/V-001" --message "T-00x：<productSlug> 完成"
 >    ```
 >    回傳要 `ok:true` 且 `pushed:true` 才算該步完成；同步成功先好回覆完成／接下一步，回覆要報 commit 短碼與連結。
-> 3. T-001 新產品先用 `t0-sync.mjs new-product --product <productSlug>`；T-002 每個新 `<videoSlug>` 先用 `t0-sync.mjs new-video --product <productSlug> --video <videoSlug>`（都會自動 commit＋push 新目錄）。
+> 3. V-001 新產品先用 `t0-sync.mjs new-product --product <productSlug>`；V-002 每個新 `<videoSlug>` 先用 `t0-sync.mjs new-video --product <productSlug> --video <videoSlug>`（都會自動 commit＋push 新目錄）。
 
 ## 執行流程
 
@@ -97,7 +97,7 @@ metadata:
 
 ### Step 1b — 產品外觀鎖與使用狀態錨點（Appearance Anchors & In-Use State，必做）
 
-> **為什麼要有這一節**：T-008 連續 34 輪審計的返工主因，是產品在生成時被畫成「插腳朝上」「插腳外露」「機身懸空有縫隙」「多出第二個插頭／第二條線」「厚外殼變圓形」「阻燃塊出現熔滴」。根因是 T-001 只寫了「產品是什麼」，沒寫「產品長什麼樣（可核對錨點）」與「使用時長什麼樣（使用狀態）」。本節是 T-003／T-004／T-005 的直接輸入；**缺一項，下游提示詞就會漂移、變形、違反物理。**
+> **為什麼要有這一節**：V-008 連續 34 輪審計的返工主因，是產品在生成時被畫成「插腳朝上」「插腳外露」「機身懸空有縫隙」「多出第二個插頭／第二條線」「厚外殼變圓形」「阻燃塊出現熔滴」。根因是 V-001 只寫了「產品是什麼」，沒寫「產品長什麼樣（可核對錨點）」與「使用時長什麼樣（使用狀態）」。本節是 V-003／V-004／V-005 的直接輸入；**缺一項，下游提示詞就會漂移、變形、違反物理。**
 
 對**每個在片中出場的產品與關鍵道具**各寫一張「外觀鎖卡」——主角產品以外，**舊道具同樣要寫**（例：舊白色充電器、拖板、手機、枕頭、阻燃塊、白色塑膠塊）。
 
@@ -127,7 +127,7 @@ metadata:
 
 #### 1b.2b 使用三態 `usagePhases`（使用前／使用中／使用後，必填；三態各 1 句「階段鎖句」）
 
-> 產品必須在每一鏡保持同一套「前→中→後」物理狀態。每個出場產品與關鍵道具，在 1b.2 `inUseState` 之外再寫齊三態；下游 T-003 每鏡 `productState.phase` 與 T-005 使用狀態鎖句按此三態取用。**三態不得混**。
+> 產品必須在每一鏡保持同一套「前→中→後」物理狀態。每個出場產品與關鍵道具，在 1b.2 `inUseState` 之外再寫齊三態；下游 V-003 每鏡 `productState.phase` 與 V-005 使用狀態鎖句按此三態取用。**三態不得混**。
 
 | 階段 | 寫什麼 | 充電器示例（PR01） |
 | --- | --- | --- |
@@ -139,12 +139,12 @@ metadata:
 - 若影片不出現某態，該態寫「本片不出現」＋原因，不得留空。
 - 受電端設備（手機等）的「充電中」屏幕顯示屬 `afterUse`，必須寫成可拍的固定錨點（符號／百分比／文字／亮屏位置）。
 
-#### 1b.3 使用狀態鎖句與誘導詞禁忌（給 T-005 直接引用）
+#### 1b.3 使用狀態鎖句與誘導詞禁忌（給 V-005 直接引用）
 
-- 每張外觀鎖卡寫 **1 句「使用狀態鎖句」**（正面、只寫看得見的結果），例：「充電器貼合插在拖板插座上，底面完全沒入插座內看不見，頂面是平滑純白、上面什麼都沒有，看不到任何金屬」。**另按 1b.2b 使用三態各寫 1 句「階段鎖句」**（使用前／使用中／使用後；原「使用狀態鎖句」＝使用中狀態），供 T-003 `productState` 與 T-005 按鏡頭階段直接引用。
+- 每張外觀鎖卡寫 **1 句「使用狀態鎖句」**（正面、只寫看得見的結果），例：「充電器貼合插在拖板插座上，底面完全沒入插座內看不見，頂面是平滑純白、上面什麼都沒有，看不到任何金屬」。**另按 1b.2b 使用三態各寫 1 句「階段鎖句」**（使用前／使用中／使用後；原「使用狀態鎖句」＝使用中狀態），供 V-003 `productState` 與 V-005 按鏡頭階段直接引用。
 - **禁用誘導詞**：正面提示詞不得出現 `prong on top`／`upside-down`／`match`／`matchstick`／`match-head` 等會讓模型照字面畫出錯誤物件的字樣；這些詞**只放進負面／反向提示詞**（例：`prong on top, prongs sticking up, exposed metal prongs, gap between charger and strip, charger floating, two thin prongs, matchstick`）。
 - **實例警示（2026-12-22 alienScience60sV2 V01）**：即使句尾寫 `prong completely buried and hidden, no metal visible`，只要前面有 `upside-down`／`prong pointing straight down`／`prong on top`，H3 仍會畫出頂部金色插腳（V48 移除 upside-down 後變成兩片金色 pin；V53 保留 upside-down 仍偶發單片金色 pin）。舊白色充電器的正確寫法：**只寫結果**——「插在拖板插座上、機身貼合零縫隙、頂面平滑純白、任何位置看不到金屬」；外觀定義改為「一片寬扁金屬插片位於 USB-C 母座正對面的端面；插入拖板時完全沒入插座內看不見」。
-- `forbidden` 每一項都要有對應的負面詞寫法（CN／EN 各一），供 T-005 的 `globalNegativePrompt` 與分段負面詞繼承。
+- `forbidden` 每一項都要有對應的負面詞寫法（CN／EN 各一），供 V-005 的 `globalNegativePrompt` 與分段負面詞繼承。
 
 #### 1b.4 品質門
 
@@ -268,7 +268,7 @@ metadata:
 
 #### 4.0 強人設匹配與魔改植入（Step 4／Step 5 前置，必做）
 
-> 後續 T-002 短劇／古代帶貨會直接抽取本節的「強人設」做故事改編，因此這裡不是列一堆普通故事，而是挑「人設夠強、自帶熱度、能魔改植入產品」的故事、道具、場景。
+> 後續 V-002 短劇／古代帶貨會直接抽取本節的「強人設」做故事改編，因此這裡不是列一堆普通故事，而是挑「人設夠強、自帶熱度、能魔改植入產品」的故事、道具、場景。
 
 1. **什麼算強人設**：一句話能說清的角色原型＋鮮明性格標籤＋與他人的關係張力＋一眼可辨識的造型／行為記憶點；觀眾沒看過原作也能立刻懂、願意看、願意轉發。
 2. **自帶熱度來源**：角色或情節本身已有大眾認知／名場面／名台詞／網路梗／經典衝突（神話、名著、熱門影視、短劇套路、集體記憶）；候選必須寫明「熱度從哪裡來」，說不清就降級。
@@ -464,20 +464,20 @@ metadata:
 
 ## 輸出路徑與文件規則（硬規則）
 
-1. **每次調用**要在 **Projects 根目錄**（Windows `E:\projects\`；產品資料夾建於 `E:\projects\<productSlug>\`）建立**該產品的資料夾**，再在其內建立 `T-001/` 保存層：
-   `【productSlug】/T-001/`（例：`blackUsbCCharger/T-001/`）
-   - `productSlug` 使用英文小駝峰（例：`kuFeiShaCharger`、`sparklingWater`），由產品名或品牌轉寫，不含中文、空格與符號；同一產品的後續步驟（T-002 等）共用同一個產品資料夾，不另建新產品資料夾。
-2. 主文檔寫入：`【productSlug】/T-001/productDecomposition.md`
+1. **每次調用**要在 **Projects 根目錄**（Windows `E:\projects\`；產品資料夾建於 `E:\projects\<productSlug>\`）建立**該產品的資料夾**，再在其內建立 `V-001/` 保存層：
+   `【productSlug】/V-001/`（例：`blackUsbCCharger/V-001/`）
+   - `productSlug` 使用英文小駝峰（例：`kuFeiShaCharger`、`sparklingWater`），由產品名或品牌轉寫，不含中文、空格與符號；同一產品的後續步驟（V-002 等）共用同一個產品資料夾，不另建新產品資料夾。
+2. 主文檔寫入：`【productSlug】/V-001/productDecomposition.md`
    - 必須套用 `references/reportTemplate.md` 的結構，使用繁體中文。
 3. **HTML 報告（必做）**：Markdown 寫完後，執行渲染器產生離線 HTML：
    ```bash
-   node P-productAnalysis/scripts/renderReport.mjs 【productSlug】/T-001/ [--image 【代表性產品圖】]
+   node P-productAnalysis/scripts/renderReport.mjs 【productSlug】/V-001/ [--image 【代表性產品圖】]
    ```
-   - 產出 `【productSlug】/T-001/productReport.html`：離線單檔、冷灰印紙＋鐵鏽紅、1600 寬、KPI 帶、目錄、可 Cmd+F 搜尋、可列印，視覺風格沿用 TVC-skills 報告。
-   - 有產品圖時傳 `--image`（建議正面圖），會複製到 `【productSlug】/T-001/assets/productImage.<ext>` 並顯示於頁首；沒有圖也要渲染 HTML，不加 `--image` 即可。
+   - 產出 `【productSlug】/V-001/productReport.html`：離線單檔、冷灰印紙＋鐵鏽紅、1600 寬、KPI 帶、目錄、可 Cmd+F 搜尋、可列印，視覺風格沿用 TVC-skills 報告。
+   - 有產品圖時傳 `--image`（建議正面圖），會複製到 `【productSlug】/V-001/assets/productImage.<ext>` 並顯示於頁首；沒有圖也要渲染 HTML，不加 `--image` 即可。
    - 版本對應：`productDecompositionV2.md` → `productReportV2.html`、`productDecompositionV3.md` → `productReportV3.html`，不覆蓋舊報告；如要自訂路徑用 `--out`。
-4. 若 `【productSlug】/T-001/` 已存在且 `productDecomposition.md` 已存在：**不覆蓋**，依序另存 `productDecompositionV2.md`、`productDecompositionV3.md`。
-5. 不要把報告寫進 `P-productAnalysis/`、桌面或臨時目錄；後續視頻步驟寫入同一產品資料夾下的 `【productSlug】/<videoSlug>/T-00x/`（例：`【productSlug】/alienScience60sV2/T-002/`；**不建 `videos/` 外層**）。
+4. 若 `【productSlug】/V-001/` 已存在且 `productDecomposition.md` 已存在：**不覆蓋**，依序另存 `productDecompositionV2.md`、`productDecompositionV3.md`。
+5. 不要把報告寫進 `P-productAnalysis/`、桌面或臨時目錄；後續視頻步驟寫入同一產品資料夾下的 `【productSlug】/<videoSlug>/T-00x/`（例：`【productSlug】/alienScience60sV2/V-002/`；**不建 `videos/` 外層**）。
 6. 報告完成後回覆用戶：
    - 一句話摘要（產品、功能數、賣點數、最高優先賣點、首選場景／道具代替）；
    - 報告絕對路徑（Markdown 與 HTML）；
@@ -498,13 +498,13 @@ metadata:
 | G5b 外觀鎖與使用狀態 | 每個出場產品與關鍵道具都有外觀錨點（輪廓／顏色／插腳／接口／參考圖姿態）＋使用狀態（姿態／插入深度／可見面／線材／禁止項）＋**使用三態 `usagePhases`（beforeUse 使用前單品未接線／inUse 使用中插腳沒入＋單線／afterUse 使用後受電端屏幕顯示充電中；各 1 句階段鎖句＋負面詞）**＋使用狀態鎖句與對應負面詞；正面提示詞不含誘導詞（prong on top／upside-down／match 等）；插入狀態已量化（外露金屬 0、縫隙 0、線數 1） |
 | G6 場景代替 | 候選 ≥3 條、覆蓋 ≥2 類來源；欄位齊（出處、原作場景、背景、人物、強人設標籤、自帶熱度理由、可魔改反差點、魔改植入方式、`chargeTarget`、`productAction`、`visibleProof`、`benefitRole`、匹配維度、匹配說明、改編方案、版權、風險）；匹配只用三維且說明格式正確；已過功能關：每條候選都有明確可充電設備、真實充電動作與可見充電證據，無「把充電器當五色石／盾牌／避火罩本體」 |
 | G7 道具代替 | 候選 ≥3 條、覆蓋 ≥2 類來源；欄位齊（出處、原作作用、情節、人物、強人設標籤、自帶熱度理由、可魔改反差點、魔改植入方式、`chargeTarget`、`productAction`、`visibleProof`、`benefitRole`、匹配維度、匹配說明、為什麼能替代、改編方案、版權、風險）；匹配只用三維；已過功能關：產品取代的是供能／功能角色，且明確為可充電設備充電並有可見證據 |
-| G8 合規與版權 | 無絕對化用語、無編造功效、無虛構競品或原作情節；現代作品全部 `structureOnly` 且有 `copyrightNote`；高風險表述已標註；輸出結構化「合規邊界」欄位（`complianceBoundary`：可說賣點／不可說詞／絕對化禁用詞），供 T-002 台詞與 T-003／T-005 的 `bannedWords` 繼承 |
-| G9 待確認與文件 | 所有 `pending`、衝突、待核實列入待確認清單；已在根目錄建立 `【productSlug】/T-001/` 並寫入 `productDecomposition.md`（或版本號檔），且已用 `scripts/renderReport.mjs` 產出對應的 `productReport.html`（或版本號 HTML）可正常打開 |
+| G8 合規與版權 | 無絕對化用語、無編造功效、無虛構競品或原作情節；現代作品全部 `structureOnly` 且有 `copyrightNote`；高風險表述已標註；輸出結構化「合規邊界」欄位（`complianceBoundary`：可說賣點／不可說詞／絕對化禁用詞），供 V-002 台詞與 V-003／V-005 的 `bannedWords` 繼承 |
+| G9 待確認與文件 | 所有 `pending`、衝突、待核實列入待確認清單；已在根目錄建立 `【productSlug】/V-001/` 並寫入 `productDecomposition.md`（或版本號檔），且已用 `scripts/renderReport.mjs` 產出對應的 `productReport.html`（或版本號 HTML）可正常打開 |
 
 任一條 G1–G9（含 G3b、G3c、G5b）未過，先補齊再輸出。
 
 
-> **Projects 同步門（必做）**：開始前已 `t0-sync.mjs pull` 回傳 `ok:true`；完成後已 `t0-sync.mjs sync --path <productSlug>/T-001` 回傳 `ok:true` 與 `pushed:true`（代表已 push 到 `fisherlo1995/projects`）；未同步成功不算完成。
+> **Projects 同步門（必做）**：開始前已 `t0-sync.mjs pull` 回傳 `ok:true`；完成後已 `t0-sync.mjs sync --path <productSlug>/V-001` 回傳 `ok:true` 與 `pushed:true`（代表已 push 到 `fisherlo1995/projects`）；未同步成功不算完成。
 
 ## 檔案地圖
 
