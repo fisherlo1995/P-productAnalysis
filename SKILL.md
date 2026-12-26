@@ -68,19 +68,19 @@ metadata:
 
 ## V 系列 Projects 同步（每步開始 pull、完成 push）⛔ 不可跳
 
-> 所有 V 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `t0-projectsSync/SKILL.md`／`scripts/t0-sync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
+> 所有 V 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `v0-projectsSync/SKILL.md`／`scripts/v0-sync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
 >
 > 1. **開始本步前必做（pull）**：先拉取 GitHub `fisherlo1995/projects` 最新版（同時檢查是否有另一台電腦／另一個 session 的新更新），回傳 `ok:true` 才開始；`updated:true` 表示已拉入新 commit；`ok:false`（衝突／未追蹤檔案衝突／認證）如實停低解決，不得覆蓋。
 >    ```bash
->    node t0-projectsSync/scripts/t0-sync.mjs pull
+>    node v0-projectsSync/scripts/v0-sync.mjs pull
 >    # 或指定倉庫根：--root "E:\projects"
 >    ```
 > 2. **本步完成後必做（sync）**：質量門 PASS、HTML 出齊之後，立即 commit＋push 本步目錄：
 >    ```bash
->    node t0-projectsSync/scripts/t0-sync.mjs sync --path "<productSlug>/V-001" --message "T-00x：<productSlug> 完成"
+>    node v0-projectsSync/scripts/v0-sync.mjs sync --path "<productSlug>/V-001" --message "T-00x：<productSlug> 完成"
 >    ```
 >    回傳要 `ok:true` 且 `pushed:true` 才算該步完成；同步成功先好回覆完成／接下一步，回覆要報 commit 短碼與連結。
-> 3. V-001 新產品先用 `t0-sync.mjs new-product --product <productSlug>`；V-002 每個新 `<videoSlug>` 先用 `t0-sync.mjs new-video --product <productSlug> --video <videoSlug>`（都會自動 commit＋push 新目錄）。
+> 3. V-001 新產品先用 `v0-sync.mjs new-product --product <productSlug>`；V-002 每個新 `<videoSlug>` 先用 `v0-sync.mjs new-video --product <productSlug> --video <videoSlug>`（都會自動 commit＋push 新目錄）。
 
 ## 執行流程
 
@@ -504,7 +504,7 @@ metadata:
 任一條 G1–G9（含 G3b、G3c、G5b）未過，先補齊再輸出。
 
 
-> **Projects 同步門（必做）**：開始前已 `t0-sync.mjs pull` 回傳 `ok:true`；完成後已 `t0-sync.mjs sync --path <productSlug>/V-001` 回傳 `ok:true` 與 `pushed:true`（代表已 push 到 `fisherlo1995/projects`）；未同步成功不算完成。
+> **Projects 同步門（必做）**：開始前已 `v0-sync.mjs pull` 回傳 `ok:true`；完成後已 `v0-sync.mjs sync --path <productSlug>/V-001` 回傳 `ok:true` 與 `pushed:true`（代表已 push 到 `fisherlo1995/projects`）；未同步成功不算完成。
 
 ## 檔案地圖
 
