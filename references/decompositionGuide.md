@@ -1,4 +1,4 @@
-# 產品分解方法論細則（T-001 內化版）
+# 產品分解方法論細則（P-001 內化版）
 
 本文件是 P-productAnalysis 的判據權威。所有欄位定義、反例與合規口徑以本文件為準。
 核心立場：**先拆事實，再談差異化賣點與六維賣點；再把賣點翻成使用對象、使用場景、使用方式與使用人群；最後借熱門故事的人設流量做場景代替與道具代替。**
@@ -431,7 +431,7 @@
 
 - 根目錄：Projects 倉庫根（本機 Windows `E:\projects`）
 - 產品資料夾：`【productSlug】/`（`productSlug` 用英文小駝峰，例如 `kuFeiShaCharger`）
-- T-001 保存層：`【productSlug】/T-001/`
+- P-001 保存層：`【productSlug】/P-001/`
 - 主文檔：`productDecomposition.md`
 - 同名已存在：`productDecompositionV2.md`、`productDecompositionV3.md` 依序新增，不覆蓋。
 - 所有生成文檔使用繁體中文；產品原文引用可保留原文並加註。

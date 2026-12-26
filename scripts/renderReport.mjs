@@ -23,7 +23,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path';
 // ── 基本工具 ─────────────────────────────────────────────
 
 function fail(message) {
-  console.error(`\n[T-001 render] ${message}\n`);
+  console.error(`\n[P-001 render] ${message}\n`);
   process.exit(1);
 }
 
@@ -382,7 +382,7 @@ function buildHtml({ title, meta, markdown, imageRel }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(title)} · T-001 產品分解報告</title>
+<title>${escapeHtml(title)} · P-001 產品分解報告</title>
 <style>
 ${CSS}
 </style>
@@ -391,7 +391,7 @@ ${CSS}
 <div class="wrap">
 <header>
   <div>
-    <div class="eyebrow">T-001 產品分解報告 · Product Decomposition</div>
+    <div class="eyebrow">P-001 產品分解報告 · Product Decomposition</div>
     <h1>${escapeHtml(title)}</h1>
     <div class="meta">${metaHtml}</div>
   </div>
