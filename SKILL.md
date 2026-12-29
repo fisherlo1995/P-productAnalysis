@@ -68,12 +68,12 @@ metadata:
 
 ## T 系列 Projects 同步（每步開始 pull、完成 push）⛔ 不可跳
 
-> 所有 T 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `D:\projects`），腳本見 `T-telaPipeline/scripts/projectsSync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
+> 所有 T 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `T-telaPipeline/scripts/projectsSync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
 >
 > 1. **開始本步前必做（pull）**：先拉取 GitHub `fisherlo1995/projects` 最新版（同時檢查是否有另一台電腦／另一個 session 的新更新），回傳 `ok:true` 才開始；`updated:true` 表示已拉入新 commit；`ok:false`（衝突／未追蹤檔案衝突／認證）如實停低解決，不得覆蓋。
 >    ```bash
 >    node D:\Los-TELA-WebUI-Windows\skills\T-telaPipeline\scripts\projectsSync.mjs pull
->    # 或指定倉庫根：--root "D:\projects"
+>    # 或指定倉庫根：--root "E:\projects"
 >    ```
 > 2. **本步完成後必做（sync）**：質量門 PASS、HTML 出齊之後，立即 commit＋push 本步目錄：
 >    ```bash
@@ -464,7 +464,7 @@ metadata:
 
 ## 輸出路徑與文件規則（硬規則）
 
-1. **每次調用**要在 **Projects 根目錄**（Windows `D:\projects\`；產品資料夾建於 `D:\projects\<productSlug>\`）建立**該產品的資料夾**，再在其內建立 `P-001/` 保存層：
+1. **每次調用**要在 **Projects 根目錄**（Windows `E:\projects\`；產品資料夾建於 `E:\projects\<productSlug>\`）建立**該產品的資料夾**，再在其內建立 `P-001/` 保存層：
    `【productSlug】/P-001/`（例：`blackUsbCCharger/P-001/`）
    - `productSlug` 使用英文小駝峰（例：`kuFeiShaCharger`、`sparklingWater`），由產品名或品牌轉寫，不含中文、空格與符號；同一產品的後續步驟（T-002 等）共用同一個產品資料夾，不另建新產品資料夾。
 2. 主文檔寫入：`【productSlug】/P-001/productDecomposition.md`

@@ -429,7 +429,7 @@
 
 ## 九、輸出文件規則
 
-- 根目錄：Projects 倉庫根（本機 Windows `D:\projects`）
+- 根目錄：Projects 倉庫根（本機 Windows `E:\projects`）
 - 產品資料夾：`【productSlug】/`（`productSlug` 用英文小駝峰，例如 `kuFeiShaCharger`）
 - P-001 保存層：`【productSlug】/P-001/`
 - 主文檔：`productDecomposition.md`
