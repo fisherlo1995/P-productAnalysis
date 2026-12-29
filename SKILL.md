@@ -466,6 +466,8 @@ metadata:
 
 1. **每次調用**要在 **Projects 根目錄**（Windows `E:\projects\`；產品資料夾建於 `E:\projects\<productSlug>\`）建立**該產品的資料夾**，再在其內建立 `P-001/` 保存層：
    `【productSlug】/P-001/`（例：`blackUsbCCharger/P-001/`）
+   - **命名鐵則（P/S 系列一律 P-00x）**：本技能產出目錄只能是 `P-001`、`P-002`…；**不得用 `V-001`**（那是舊 V 系列的編號，已併入 P 系列）。若在產品資料夾見到歷史遺留的 `V-001/`、`V-002/`，先把目錄改名為對應 `P-00x/`（`git mv`，保留歷史）並把 Markdown／HTML 內文所有 `V-00x` 字樣改為 `P-00x`，再繼續產出；報告標題、頁眉、檔名亦不得出現 `V-00x`。
+   - 同步用 `T-telaPipeline/scripts/projectsSync.mjs`（其範例即 `<productSlug>/P-001`），不要用 V 系列舊腳本 `v0-sync.mjs` 的路徑範例。
    - `productSlug` 使用英文小駝峰（例：`kuFeiShaCharger`、`sparklingWater`），由產品名或品牌轉寫，不含中文、空格與符號；同一產品的後續步驟（T-002 等）共用同一個產品資料夾，不另建新產品資料夾。
 2. 主文檔寫入：`【productSlug】/P-001/productDecomposition.md`
    - 必須套用 `references/reportTemplate.md` 的結構，使用繁體中文。
