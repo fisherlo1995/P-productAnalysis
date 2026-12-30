@@ -70,7 +70,7 @@ metadata:
 
 > 所有 T 系列產物都在 **Projects 倉庫** `fisherlo1995/projects`（本機 Windows `E:\projects`），腳本見 `T-telaPipeline/scripts/projectsSync.mjs`。以下 `--path` 相對 Projects 倉庫根（不要加 `projects/` 前綴）。
 >
-> 1. **開始本步前必做（pull）**：先拉取 GitHub `fisherlo1995/projects` 最新版（同時檢查是否有另一台電腦／另一個 session 的新更新），回傳 `ok:true` 才開始；`updated:true` 表示已拉入新 commit；`ok:false`（衝突／未追蹤檔案衝突／認證）如實停低解決，不得覆蓋。
+> 1. **開始本步前必做（pull）**：先拉取 GitHub `fisherlo1995/projects` 最新版（同時檢查是否有另一個 session 的新更新），回傳 `ok:true` 才開始；`updated:true` 表示已拉入新 commit；`ok:false`（衝突／未追蹤檔案衝突／認證）如實停低解決，不得覆蓋。
 >    ```bash
 >    node D:\Los-TELA-WebUI-Windows\skills\T-telaPipeline\scripts\projectsSync.mjs pull
 >    # 或指定倉庫根：--root "E:\projects"
